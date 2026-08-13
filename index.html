@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZONIN — Seed Round Investor Pitch | Pune, Maharashtra</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- GSAP & ScrollTrigger CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg:        #080810;
+      --surface:   #0F0F1C;
+      --card:      #13131F;
+      --border:    #1E1E35;
+      --navy:      #1A1A2E;
+      --red:       #E94560;
+      --green:     #00B894;
+      --amber:     #FDCB6E;
+      --white:     #FFFFFF;
+      --grey:      #8892A4;
+      --muted:     #4A4A6A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Keyframes */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes drain {
+      0% { width: 100%; background: var(--green); }
+      33% { background: var(--green); }
+      34% { background: var(--amber); }
+      67% { background: var(--amber); }
+      68% { background: var(--red); }
+      100% { width: 0%; background: var(--red); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(233,69,96,0.3); }
+      50% { box-shadow: 0 0 40px rgba(233,69,96,0.6); }
+    }
+
+    /* Shared Typography Classes */
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .heading-large {
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .sub-heading {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--grey);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* FIXED NAVIGATION BAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 16, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0 60px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s ease;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-badge {
+      background: rgba(233, 69, 96, 0.1);
+      border: 1px solid rgba(233, 69, 96, 0.3);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    /* SECTION 1: HERO */
+    #hero {
+      background-color: var(--bg);
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .hero-bg-radial {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(233,69,96,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 30% 70%, rgba(0,184,148,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .grid-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .grid-line-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-circle-dec {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 90%;
+      max-width: 900px;
+      z-index: 10;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(233,69,96,0.1);
+      border: 1px solid rgba(233,69,96,0.3);
+      border-radius: 50px;
+      padding: 8px 20px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .live-badge .red-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-logo {
+      font-size: clamp(80px, 12vw, 140px);
+      font-weight: 900;
+      letter-spacing: -6px;
+      line-height: 1;
+      color: var(--white);
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo span {
+      display: inline-block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--red);
+      margin-top: 16px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--grey);
+      max-width: 580px;
+      margin: 20px auto 0;
+      line-height: 1.7;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--grey);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .scroll-prompt {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+      text-align: center;
+    }
+
+    .scroll-prompt-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      margin: 10px auto 0;
+    }
+
+    /* SECTION: PITCH DECK */
+    #pitch-deck {
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: var(--bg);
+    }
+
+    .ppt-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ppt-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .ppt-fs-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ppt-fs-btn:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    /* SECTION 2: THE PROBLEM */
+    #problem {
+      background-color: var(--bg);
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .problem-card:hover {
+      border-color: var(--red);
+      transform: translateY(-8px);
+    }
+
+    .card-accent-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+    }
+
+    .card-bg-num {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 120px;
+      font-weight: 900;
+      opacity: 0.03;
+      color: var(--white);
+      user-select: none;
+    }
+
+    .card-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .card-body {
+      font-size: 15px;
+      color: var(--grey);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .card-stat {
+      font-size: 15px;
+      font-weight: 700;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .problem-callout {
+      background: linear-gradient(135deg, rgba(233,69,96,0.08), rgba(0,184,148,0.08));
+      border: 1px solid rgba(233,69,96,0.2);
+      border-radius: 20px;
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .quote-icon {
+      font-size: 64px;
+      color: rgba(233,69,96,0.3);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* SECTION 3: THE SOLUTION */
+    #solution-wrap {
+      background-color: var(--surface);
+      width: 100%;
+    }
+
+    #solution {
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .phone-outline {
+      width: 200px;
+      height: 420px;
+      border-radius: 36px;
+      margin: 0 auto 32px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 36px 36px 0 0;
+    }
+
+    .phone-notch-pill {
+      width: 52px;
+      height: 10px;
+      background: #000;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .phone-homebar {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.35);
+      z-index: 10;
+    }
+
+    .phone-icon {
+      font-size: 36px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+    }
+
+    .phone-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+    }
+
+    .app-feature-list {
+      margin-top: 20px;
+    }
+
+    .app-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    .app-feature-item:last-child {
+      border-bottom: none;
+    }
+
+    /* SECTION 4: HOW IT WORKS */
+    #how-it-works {
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .timeline-container {
+      margin-top: 80px;
+      position: relative;
+    }
+
+    .timeline-line-base {
+      position: absolute;
+      top: 20px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .timeline-line-progress {
+      position: absolute;
+      top: 20px;
+      left: 5%;
+      height: 2px;
+      background: linear-gradient(to right, var(--red), var(--amber), var(--green));
+      width: 0%;
+      z-index: 1;
+      transition: width 0.1s linear;
+    }
+
+    .timeline-nodes-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .node-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      position: relative;
+      z-index: 2;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .node-circle.highlight {
+      background: var(--amber);
+      color: var(--navy);
+      box-shadow: 0 0 30px rgba(253,203,110,0.4);
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .step-sub {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 6px;
+      line-height: 1.5;
+      text-align: center;
+      max-width: 130px;
+    }
+
+    .callout-30s {
+      max-width: 800px;
+      margin: 80px auto 0;
+      background: linear-gradient(135deg, rgba(253,203,110,0.06), rgba(233,69,96,0.06));
+      border: 1px solid rgba(253,203,110,0.25);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .timer-container {
+      max-width: 400px;
+      margin: 20px auto 0;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .timer-bar {
+      height: 100%;
+      animation: drain 30s linear infinite;
+    }
+
+    /* SECTION 5: THE PHASE SYSTEM */
+    #phase-system-wrap {
+      background-color: var(--surface);
+      width: 100%;
+    }
+
+    #phase-system {
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .phase-two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      margin-top: 80px;
+      align-items: start;
+    }
+
+    .zone-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .zone-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .zone-pill.red-hover:hover {
+      background: rgba(233,69,96,0.1);
+      border-color: rgba(233,69,96,0.4);
+      color: var(--red);
+    }
+
+    .zone-pill.green-hover:hover {
+      background: rgba(0,184,148,0.1);
+      border-color: rgba(0,184,148,0.4);
+      color: var(--green);
+    }
+
+    .moat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+
+    /* SECTION 6: THE NUMBERS */
+    #numbers {
+      padding: 120px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .tam-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .tam-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .focus-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    /* SECTION 7: THE ASK */
+    #the-ask-wrap {
+      background-color: var(--surface);
+      width: 100%;
+    }
+
+    #the-ask {
+      padding: 120px 80px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .ask-radial-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(233,69,96,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ask-main-num {
+      font-size: clamp(72px, 10vw, 120px);
+      font-weight: 900;
+      letter-spacing: -4px;
+      color: var(--white);
+      margin-top: 16px;
+      line-height: 1;
+    }
+
+    .funds-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 64px;
+      width: 100%;
+    }
+
+    .fund-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .founders-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .founder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 32px;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .founder-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <nav id="navbar">
+    <div class="nav-logo">ZONIN.</div>
+    <div class="nav-links">
+      <a href="#pitch-deck">Pitch Deck</a>
+      <a href="#problem">Problem</a>
+      <a href="#solution-wrap">Solution</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#phase-system-wrap">Phase System</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#the-ask-wrap">The Ask</a>
+    </div>
+    <div class="nav-badge">Seed Round 2025</div>
+  </nav>
+
+  <!-- SECTION 1: HERO -->
+  <section id="hero">
+    <div class="hero-bg-radial"></div>
+    <div class="hero-grid-pattern"></div>
+    
+    <!-- Decorative Grid Lines -->
+    <div class="hero-grid-lines">
+      <div class="grid-line-v" style="left: 20%;"></div>
+      <div class="grid-line-v" style="left: 40%;"></div>
+      <div class="grid-line-v" style="left: 60%;"></div>
+      <div class="grid-line-v" style="left: 80%;"></div>
+      <div class="grid-line-h" style="top: 25%;"></div>
+      <div class="grid-line-h" style="top: 50%;"></div>
+      <div class="grid-line-h" style="top: 75%;"></div>
+    </div>
+
+    <!-- Static Decorative Circles -->
+    <div class="hero-circle-dec" style="top: 10%; right: 10%; width: 300px; height: 300px; border: 1px solid rgba(233,69,96,0.08); opacity: 0.5;"></div>
+    <div class="hero-circle-dec" style="bottom: 10%; left: 5%; width: 200px; height: 200px; border: 1px solid rgba(0,184,148,0.08);"></div>
+    <div class="hero-circle-dec" style="top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border: 1px solid rgba(255,255,255,0.02);"></div>
+
+    <!-- Centered Content -->
+    <div class="hero-content">
+      <!-- Live Badge -->
+      <div class="live-badge" id="hero-badge">
+        <span class="red-dot"></span>
+        <span>Seed Round Pitch · Pune, Maharashtra</span>
+      </div>
+
+      <!-- Main Logo (split into spans for GSAP stagger) -->
+      <h1 class="hero-logo" id="hero-logo">
+        <span>Z</span><span>O</span><span>N</span><span>I</span><span>N</span><span>.</span>
+      </h1>
+
+      <!-- Tagline -->
+      <div class="hero-tagline" id="hero-tagline">
+        Your Kirana. On Your Time.
+      </div>
+
+      <!-- Description -->
+      <p class="hero-desc" id="hero-desc">
+        India's first hyperlocal kirana delivery network — connecting 85,000+ local grocery stores directly with urban households. Real shops. Real prices. Real community.
+      </p>
+
+      <!-- Stat Row -->
+      <div class="hero-stats-row" id="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">85,000+</div>
+          <div class="stat-label">Kirana Shops in Pune</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">27</div>
+          <div class="stat-label">Hyperlocal Zones</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">₹1 Crore</div>
+          <div class="stat-label">Seed Round</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Prompt -->
+    <div class="scroll-prompt">
+      <div>Scroll to explore</div>
+      <div class="scroll-prompt-line"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: PITCH DECK -->
+  <section id="pitch-deck">
+    <div class="eyebrow" style="color: var(--red);">PITCH DECK</div>
+    <h2 class="heading-large">The Full Story.</h2>
+    <p class="sub-heading">Every slide. Every number. Every reason to invest.</p>
+
+    <!-- Google Slides Embed — Dark Player Shell -->
+    <div id="ppt-iframe-wrap" style="margin-top: 48px; position: relative;">
+
+      <!-- Outer Player Shell -->
+      <div style="width: 100%; max-width: 1100px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(233,69,96,0.25); box-shadow: 0 40px 100px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.04);">
+
+        <!-- Dark Chrome Top Bar -->
+        <div style="background: #0D0D1A; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(233,69,96,0.18);">
+          <!-- Left: Traffic-light dots + label -->
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="display: flex; gap: 7px;">
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: #E94560;"></div>
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: #FDCB6E;"></div>
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: #00B894;"></div>
+            </div>
+            <div style="width: 1px; height: 18px; background: rgba(255,255,255,0.08);"></div>
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #E94560;">ZONIN</span>
+            <span style="font-size: 12px; color: rgba(255,255,255,0.25);">·</span>
+            <span style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.45);">Pitch Deck · Seed Round 2025</span>
+          </div>
+          <!-- Right: Live badge -->
+          <div style="display: flex; align-items: center; gap: 8px; background: rgba(233,69,96,0.08); border: 1px solid rgba(233,69,96,0.2); border-radius: 50px; padding: 5px 14px;">
+            <div style="width: 7px; height: 7px; background: #E94560; border-radius: 50%; animation: pulse 2s infinite;"></div>
+            <span style="font-size: 11px; font-weight: 700; color: #E94560; letter-spacing: 1px;">LIVE</span>
+          </div>
+        </div>
+
+        <!-- Iframe — top inset shadow makes white slides feel grounded in dark theme -->
+        <div style="position: relative; background: #fff;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 28px; background: linear-gradient(to bottom, rgba(13,13,26,0.55), transparent); z-index: 2; pointer-events: none;"></div>
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 28px; background: linear-gradient(to top, rgba(13,13,26,0.55), transparent); z-index: 2; pointer-events: none;"></div>
+          <iframe
+            id="ppt-frame"
+            src="https://docs.google.com/presentation/d/14X3pyaV2BaPxfw3lve6qXNo7f-cjXXKF/embed?start=false&loop=false&delayms=3000"
+            width="100%"
+            style="display: block; border: none; height: clamp(240px, 56.25vw, 618px);"
+            frameborder="0"
+            allowfullscreen="true"
+            mozallowfullscreen="true"
+            webkitallowfullscreen="true">
+          </iframe>
+        </div>
+
+        <!-- Dark Chrome Bottom Bar -->
+        <div style="background: #0D0D1A; padding: 12px 22px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 600;">← → Navigate using arrows inside the deck</span>
+          <a href="https://docs.google.com/presentation/d/14X3pyaV2BaPxfw3lve6qXNo7f-cjXXKF/present" target="_blank" style="text-decoration: none;">
+            <div style="display: flex; align-items: center; gap: 8px; background: rgba(233,69,96,0.1); border: 1px solid rgba(233,69,96,0.3); border-radius: 50px; padding: 7px 18px; cursor: pointer; transition: all 0.2s;"
+              onmouseenter="this.style.background='rgba(233,69,96,0.2)'"
+              onmouseleave="this.style.background='rgba(233,69,96,0.1)'">
+              <span style="font-size: 12px; font-weight: 700; color: #E94560;">Open Full Screen ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE PROBLEM -->
+  <section id="problem">
+    <div class="eyebrow" style="color: var(--red);">THE PROBLEM</div>
+    <h2 class="heading-large">Three groups. One broken system.</h2>
+    <p class="sub-heading">Quick commerce solved speed. It forgot real grocery.</p>
+
+    <!-- 3 Problem Cards -->
+    <div class="problem-grid">
+      <!-- Card 1 -->
+      <div class="problem-card">
+        <div class="card-accent-line" style="background: linear-gradient(to right, var(--red), transparent);"></div>
+        <div class="card-bg-num">01</div>
+        <div class="card-icon-box" style="background: rgba(233,69,96,0.12);">💸</div>
+        <h3 class="card-title">Customers Pay 40% More</h3>
+        <p class="card-body">Blinkit and Zepto mark up kirana prices by 40–80%. No loose items. No local brands. No 15kg rice bags. No dal by the kilo. Urban households are paying a premium for an inferior selection.</p>
+        <div class="card-stat" style="color: var(--red);">₹40 extra per item. Every single time.</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="problem-card">
+        <div class="card-accent-line" style="background: linear-gradient(to right, var(--amber), transparent);"></div>
+        <div class="card-bg-num">02</div>
+        <div class="card-icon-box" style="background: rgba(253,203,110,0.12);">🏪</div>
+        <h3 class="card-title">85,000 Shops Going Dark</h3>
+        <p class="card-body">Every kirana in Pune can fulfill doorstep delivery — they have the stock, the relationships, and the trust. But they have zero technology to accept a single online order. So they watch customers disappear.</p>
+        <div class="card-stat" style="color: var(--amber);">0 kiranas have a delivery platform.</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="problem-card">
+        <div class="card-accent-line" style="background: linear-gradient(to right, var(--green), transparent);"></div>
+        <div class="card-bg-num">03</div>
+        <div class="card-icon-box" style="background: rgba(0,184,148,0.12);">🛵</div>
+        <h3 class="card-title">Riders Burning Out</h3>
+        <p class="card-body">Swiggy and Zomato riders travel 8–12km per trip to central dark stores. One delivery at a time. Low earnings per km. High accident risk. The hyperlocal delivery model is fundamentally broken for riders.</p>
+        <div class="card-stat" style="color: var(--green);">Zonin riders: 2km radius. 2 orders per trip.</div>
+      </div>
+    </div>
+
+    <!-- Bottom Callout -->
+    <div class="problem-callout">
+      <div class="quote-icon">❝</div>
+      <div>
+        <div style="font-size: 18px; color: var(--white); font-weight: 600; line-height: 1.6;">
+          The ₹45 lakh crore Indian grocery market is NOT being served by quick commerce. It is being served by 12 million kiranas — and not a single one of them is online.
+        </div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 10px;">— Market Research, 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE SOLUTION -->
+  <div id="solution-wrap">
+    <section id="solution">
+      <div class="eyebrow" style="color: var(--green);">THE SOLUTION</div>
+      <h2 class="heading-large">ZONIN connects the dots.</h2>
+      <p class="sub-heading">One platform. Three apps. Every kirana online.</p>
+
+      <div class="solution-grid">
+        <!-- Card 1: Customer App -->
+        <div class="app-card" style="--accent: var(--red);" onmouseenter="this.style.borderColor='var(--red)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="phone-outline" style="border: 2px solid var(--red);">
+            <!-- Notch on top -->
+            <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+            <!-- Video fills the frame -->
+            <video
+              src="/Camera_Style_Perfectly_flat.mp4"
+              autoplay loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 34px;"
+            ></video>
+            <!-- Home bar on bottom -->
+            <div class="phone-homebar" style="background: var(--red);"></div>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: var(--white); text-align: center;">Customer App</h3>
+          <p style="color: var(--grey); font-size: 14px; text-align: center; line-height: 1.6; margin-top: 10px;">
+            Order from your nearest kirana. Real prices. Loose items. Scheduled delivery. Live order tracking.
+          </p>
+          <div class="app-feature-list">
+            <div class="app-feature-item"><span style="color: var(--red); font-weight: 800;">✓</span> Browse 85,000+ kirana shops</div>
+            <div class="app-feature-item"><span style="color: var(--red); font-weight: 800;">✓</span> Schedule delivery by time slot</div>
+            <div class="app-feature-item"><span style="color: var(--red); font-weight: 800;">✓</span> Live order tracking</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Shopkeeper App -->
+        <div class="app-card" style="--accent: var(--green);" onmouseenter="this.style.borderColor='var(--green)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="phone-outline" style="border: 2px solid var(--green);">
+            <!-- Notch on top -->
+            <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+            <!-- Video fills the frame -->
+            <video
+              src="/Camera_Style_Perfectly_flat (1).mp4"
+              autoplay loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 34px;"
+            ></video>
+            <!-- Home bar on bottom -->
+            <div class="phone-homebar" style="background: var(--green);"></div>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: var(--white); text-align: center;">Shopkeeper App</h3>
+          <p style="color: var(--grey); font-size: 14px; text-align: center; line-height: 1.6; margin-top: 10px;">
+            Go online in one tap. Receive orders. Set prep time. Build your digital customer base without any tech knowledge.
+          </p>
+          <div class="app-feature-list">
+            <div class="app-feature-item"><span style="color: var(--green); font-weight: 800;">✓</span> 30-second order accept window</div>
+            <div class="app-feature-item"><span style="color: var(--green); font-weight: 800;">✓</span> Real-time inventory management</div>
+            <div class="app-feature-item"><span style="color: var(--green); font-weight: 800;">✓</span> Offline bill generation + marketing</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Delivery App -->
+        <div class="app-card" style="--accent: var(--amber);" onmouseenter="this.style.borderColor='var(--amber)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <div class="phone-outline" style="border: 2px solid var(--amber);">
+            <!-- Notch on top -->
+            <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+            <!-- Video fills the frame -->
+            <video
+              src="/Camera_Style_Perfectly_flat (2).mp4"
+              autoplay loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 34px;"
+            ></video>
+            <!-- Home bar on bottom -->
+            <div class="phone-homebar" style="background: var(--amber);"></div>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: var(--white); text-align: center;">Delivery Partner App</h3>
+          <p style="color: var(--grey); font-size: 14px; text-align: center; line-height: 1.6; margin-top: 10px;">
+            Stay in your 2km zone. Accept double orders. Earn more per km than any other platform in Pune.
+          </p>
+          <div class="app-feature-list">
+            <div class="app-feature-item"><span style="color: var(--amber); font-weight: 800;">✓</span> 2km hyperlocal radius</div>
+            <div class="app-feature-item"><span style="color: var(--amber); font-weight: 800;">✓</span> Double-order bundling system</div>
+            <div class="app-feature-item"><span style="color: var(--amber); font-weight: 800;">✓</span> Daily earnings tracker</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 4: HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="eyebrow" style="color: var(--amber);">THE FLOW</div>
+    <h2 class="heading-large">Order to door. Here's how.</h2>
+    <p class="sub-heading">Six steps. Thirty seconds of magic in the middle.</p>
+
+    <!-- Timeline -->
+    <div class="timeline-container" id="timeline-wrap">
+      <div class="timeline-line-base"></div>
+      <div class="timeline-line-progress" id="timeline-progress"></div>
+
+      <div class="timeline-nodes-row">
+        <!-- Node 1 -->
+        <div class="timeline-node">
+          <div class="node-circle">1</div>
+          <div class="step-title">Customer Orders</div>
+          <div class="step-sub">Picks items from nearby kirana</div>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="timeline-node">
+          <div class="node-circle">2</div>
+          <div class="step-title">Shops Notified</div>
+          <div class="step-sub">All nearby shops receive the order instantly</div>
+        </div>
+
+        <!-- Node 3 (Highlighted) -->
+        <div class="timeline-node">
+          <div class="node-circle highlight">3</div>
+          <div class="step-title">30-Second Window ⚡</div>
+          <div class="step-sub">First 10s: read only. Next 20s: accept opens.</div>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="timeline-node">
+          <div class="node-circle">4</div>
+          <div class="step-title">Shop Accepts</div>
+          <div class="step-sub">Sets prep time. Customer gets live ETA.</div>
+        </div>
+
+        <!-- Node 5 -->
+        <div class="timeline-node">
+          <div class="node-circle">5</div>
+          <div class="step-title">Rider Dispatched</div>
+          <div class="step-sub">Assigned to delivery slot. Verified at shop.</div>
+        </div>
+
+        <!-- Node 6 -->
+        <div class="timeline-node">
+          <div class="node-circle">6</div>
+          <div class="step-title">Delivered</div>
+          <div class="step-sub">Door to door. Real kirana prices.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30-Second Callout -->
+    <div class="callout-30s">
+      <div style="font-size: 48px;">⚡</div>
+      <h3 style="font-size: 32px; font-weight: 900; color: var(--white); margin-top: 16px;">The 30-Second Window</h3>
+      <p style="font-size: 16px; color: var(--grey); line-height: 1.8; margin-top: 16px;">
+        This is ZONIN's core innovation. Every order goes to all nearby shops simultaneously. The first 10 seconds are read-only — the shopkeeper must understand the order. Then the accept button unlocks. The first prepared shop wins. This creates urgency, fairness, and speed — without algorithms or advertising budgets.
+      </p>
+      <div style="font-size: 18px; font-weight: 800; color: var(--amber); margin-top: 24px;">
+        Average accept time: 14 seconds.
+      </div>
+
+      <!-- Timer Bar animation -->
+      <div class="timer-container">
+        <div class="timer-bar"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; max-width: 400px; margin: 6px auto 0; font-size: 12px; color: var(--muted);">
+        <span>30s</span>
+        <span>0s</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: THE PHASE SYSTEM -->
+  <div id="phase-system-wrap">
+    <section id="phase-system">
+      <div class="eyebrow" style="color: var(--green);">OPERATIONAL MOAT</div>
+      <h2 class="heading-large">27 hyperlocal zones. Zero dead mileage.</h2>
+      <p class="sub-heading">Every rider stays within 2km. Every delivery is profitable.</p>
+
+      <div class="phase-two-col">
+        <!-- Left Column -->
+        <div>
+          <div style="font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            B1 — PCMC Zones
+          </div>
+          <div class="zone-pills-wrap">
+            <div class="zone-pill red-hover">A1 · Nigadi</div>
+            <div class="zone-pill red-hover">A2 · Wakad</div>
+            <div class="zone-pill red-hover">A3 · Bhosari</div>
+            <div class="zone-pill red-hover">A4 · Kalewadi</div>
+            <div class="zone-pill red-hover">A5 · Sangavi</div>
+            <div class="zone-pill red-hover">A6 · Phugewadi</div>
+            <div class="zone-pill red-hover">A7 · Pimpri</div>
+            <div class="zone-pill red-hover">A8 · Chinchwad 1</div>
+            <div class="zone-pill red-hover">A9 · Chinchwad 2</div>
+            <div class="zone-pill red-hover">A10 · Chikhali</div>
+          </div>
+
+          <div style="font-size: 16px; font-weight: 700; color: var(--white); margin-top: 32px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            B2 — PMC Zones
+          </div>
+          <div class="zone-pills-wrap">
+            <div class="zone-pill green-hover">A1 · Aundh</div>
+            <div class="zone-pill green-hover">A2 · Kothrud</div>
+            <div class="zone-pill green-hover">A3 · Shivajinagar</div>
+            <div class="zone-pill green-hover">A4 · Swargate</div>
+            <div class="zone-pill green-hover">A5 · Marketyard</div>
+            <div class="zone-pill green-hover">A6 · Katraj</div>
+            <div class="zone-pill green-hover">A7 · Nanded</div>
+            <div class="zone-pill green-hover">A8 · Kondhwa</div>
+            <div class="zone-pill green-hover">A9 · Cantonment</div>
+            <div class="zone-pill green-hover">A10 · Hadapsar</div>
+            <div class="zone-pill green-hover">A11 · Koregaon Park</div>
+            <div class="zone-pill green-hover">A12 · Central</div>
+            <div class="zone-pill green-hover">A13 · Vishrantwadi</div>
+            <div class="zone-pill green-hover">A14 · Yerwada</div>
+            <div class="zone-pill green-hover">A15 · Kalyani Nagar</div>
+            <div class="zone-pill green-hover">A16 · Kharadi</div>
+            <div class="zone-pill green-hover">A17 · Wagholi</div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <div class="moat-card">
+            <div style="font-size: 28px; margin-bottom: 12px;">🔁</div>
+            <div style="font-size: 17px; font-weight: 800; color: var(--white);">Closed Loop Zones</div>
+            <div style="font-size: 14px; color: var(--grey); margin-top: 8px; line-height: 1.6;">Orders never leave the phase. Riders never travel empty. Every km is revenue.</div>
+          </div>
+
+          <div class="moat-card">
+            <div style="font-size: 28px; margin-bottom: 12px;">📦</div>
+            <div style="font-size: 17px; font-weight: 800; color: var(--white);">Double Order Bundling</div>
+            <div style="font-size: 14px; color: var(--grey); margin-top: 8px; line-height: 1.6;">Two same-direction orders bundled per rider. Riders earn 2x. Platform earns 2x. Customer pays same.</div>
+          </div>
+
+          <div class="moat-card">
+            <div style="font-size: 28px; margin-bottom: 12px;">⚡</div>
+            <div style="font-size: 17px; font-weight: 800; color: var(--white);">Zero Dead Mileage</div>
+            <div style="font-size: 14px; color: var(--grey); margin-top: 8px; line-height: 1.6;">No warehouse runs. No 10km empty rides. Every rider is always within 2km of the next order.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 6: THE NUMBERS -->
+  <section id="numbers">
+    <div class="eyebrow" style="color: var(--red);">THE OPPORTUNITY</div>
+    <h2 class="heading-large">The market is massive. Our slice is clear.</h2>
+
+    <div class="tam-grid">
+      <!-- Card 1: TAM -->
+      <div class="tam-card">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--muted);">TAM</div>
+        <div class="tam-num" data-target="45" style="font-size: 40px; font-weight: 900; color: var(--white); margin-top: 12px;">₹45 Lakh Cr</div>
+        <div style="font-size: 14px; color: var(--grey); margin-top: 8px;">Total India Grocery Market</div>
+        <div style="border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5;">
+          Annual household grocery spend across 300M homes
+        </div>
+      </div>
+
+      <!-- Card 2: SAM -->
+      <div class="tam-card" style="border-color: rgba(233,69,96,0.3);">
+        <div class="focus-badge">FOCUS ZONE</div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--muted);">SAM</div>
+        <div class="tam-num" data-target="1.2" style="font-size: 40px; font-weight: 900; color: var(--red); margin-top: 12px;">₹1.2 Lakh Cr</div>
+        <div style="font-size: 14px; color: var(--grey); margin-top: 8px;">Urban Hyperlocal Delivery Market</div>
+        <div style="border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5;">
+          Tier 1 and Tier 2 cities with smartphone penetration
+        </div>
+      </div>
+
+      <!-- Card 3: SOM -->
+      <div class="tam-card">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--muted);">SOM</div>
+        <div class="tam-num" data-target="240" style="font-size: 40px; font-weight: 900; color: var(--green); margin-top: 12px;">₹240 Cr</div>
+        <div style="font-size: 14px; color: var(--grey); margin-top: 8px;">Pune + PCMC Year 1 Target</div>
+        <div style="border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5;">
+          50,000 households · 300 shops · 27 zones
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit Economics Row -->
+    <div class="unit-grid">
+      <div class="unit-card">
+        <div style="font-size: 28px; font-weight: 900; color: var(--white);">₹480</div>
+        <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Avg Order Value</div>
+      </div>
+      <div class="unit-card">
+        <div style="font-size: 28px; font-weight: 900; color: var(--red);">₹55</div>
+        <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Platform Revenue/Order</div>
+      </div>
+      <div class="unit-card">
+        <div style="font-size: 28px; font-weight: 900; color: var(--green);">₹35</div>
+        <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Rider Earnings/Order</div>
+      </div>
+      <div class="unit-card">
+        <div style="font-size: 28px; font-weight: 900; color: var(--amber);">₹20</div>
+        <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Net per Order</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: THE ASK -->
+  <div id="the-ask-wrap">
+    <section id="the-ask">
+      <div class="ask-radial-bg"></div>
+
+      <div class="eyebrow" style="color: var(--red);">THE ASK</div>
+      <h2 class="ask-main-num" id="ask-counter">₹1 Crore.</h2>
+      <div style="font-size: 20px; color: var(--grey); margin-top: 16px;">Seed Round · Pune, Maharashtra</div>
+      <p style="font-size: 18px; color: var(--grey); max-width: 580px; margin: 20px auto 0; line-height: 1.7;">
+        To build the kirana delivery infrastructure Pune has never had — and that 85,000 shop owners have been waiting for.
+      </p>
+
+      <!-- Use of Funds Cards -->
+      <div class="funds-grid">
+        <div class="fund-card">
+          <div style="font-size: 40px; font-weight: 900; color: var(--red); margin-bottom: 12px;">40%</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white);">Technology</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">App development & infrastructure</div>
+        </div>
+
+        <div class="fund-card">
+          <div style="font-size: 40px; font-weight: 900; color: var(--green); margin-bottom: 12px;">30%</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white);">Operations</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Ground team & rider onboarding</div>
+        </div>
+
+        <div class="fund-card">
+          <div style="font-size: 40px; font-weight: 900; color: var(--amber); margin-bottom: 12px;">20%</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white);">Marketing</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Customer & shop acquisition</div>
+        </div>
+
+        <div class="fund-card">
+          <div style="font-size: 40px; font-weight: 900; color: var(--grey); margin-bottom: 12px;">10%</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white);">Legal</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Compliance & IP</div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div style="margin-top: 80px; max-width: 700px;">
+        <div style="font-size: 48px; color: rgba(233,69,96,0.3);">❝</div>
+        <div style="font-size: clamp(24px, 3vw, 36px); font-weight: 900; color: var(--white); margin-top: -10px; line-height: 1.3;">
+          We are building the acquisition target of 2028.
+        </div>
+        <div style="color: var(--muted); font-size: 15px; margin-top: 20px;">— Sanmesh Walunj, CEO · ZONIN</div>
+      </div>
+
+      <!-- Founders Row -->
+      <div class="founders-row">
+        <div class="founder-card">
+          <div class="founder-avatar" style="background: var(--red);">SW</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white); margin-top: 14px;">Sanmesh Walunj</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 4px;">CEO</div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-avatar" style="background: var(--green);">SK</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white); margin-top: 14px;">Shehbaz Kazi</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 4px;">CTO</div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-avatar" style="background: var(--amber); color: var(--navy);">VB</div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--white); margin-top: 14px;">Vaishnav Bhume</div>
+          <div style="font-size: 13px; color: var(--grey); margin-top: 4px;">TLO</div>
+        </div>
+      </div>
+
+      <!-- Final Line -->
+      <div style="margin-top: 80px;">
+        <div style="font-size: 24px; font-weight: 900; color: var(--white); letter-spacing: -1px;">ZONIN.</div>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">zonin.in · Pune, Maharashtra · 2025</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- INTERACTIVE SLIDE DECK SCRIPT & GSAP ANIMATIONS -->
+  <script>
+    // 10 Native Presentation Slides
+    const slidesData = [
+      {
+        badge: "SLIDE 01",
+        title: "ZONIN.",
+        sub: "Your Kirana. On Your Time.",
+        content: `
+          <div style="max-width: 600px; margin: 0 auto; line-height: 1.7;">
+            <p style="font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 16px;">
+              India's Hyperlocal Kirana Delivery Network
+            </p>
+            <p style="font-size: 16px; color: var(--grey);">
+              Connecting 85,000+ local grocery stores directly with urban households across Pune & PCMC.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 32px;">
+              <div style="padding: 12px 24px; background: rgba(233,69,96,0.12); border: 1px solid var(--red); border-radius: 50px; color: var(--red); font-weight: 800; font-size: 14px;">
+                Seed Round Presentation
+              </div>
+              <div style="padding: 12px 24px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 50px; color: var(--white); font-weight: 700; font-size: 14px;">
+                Pune, India
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 02",
+        title: "The Price Trap 🧨",
+        sub: "Customers Pay 40% More On Quick Commerce",
+        content: `
+          <div style="max-width: 700px; margin: 0 auto; text-align: left;">
+            <div style="background: rgba(233,69,96,0.08); border-left: 4px solid var(--red); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+              <h4 style="font-size: 18px; font-weight: 800; color: var(--white);">Dark Store Markup Trap</h4>
+              <p style="font-size: 15px; color: var(--grey); margin-top: 6px;">Blinkit and Zepto mark up kirana prices by 40–80%. No loose items. No local brands. No 15kg rice bags.</p>
+            </div>
+            <div style="font-size: 20px; font-weight: 900; color: var(--red); text-align: center; margin-top: 24px;">
+              ₹40 Extra Per Item · Every Single Order
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 03",
+        title: "Offline Shops & Burning Riders 🏪 🛵",
+        sub: "The Hyperlocal Disconnect",
+        content: `
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 800px; margin: 0 auto; text-align: left;">
+            <div style="background: rgba(253,203,110,0.08); border: 1px solid rgba(253,203,110,0.2); padding: 24px; border-radius: 16px;">
+              <h4 style="font-size: 18px; font-weight: 800; color: var(--amber);">85,000 Kiranas Going Dark</h4>
+              <p style="font-size: 14px; color: var(--grey); margin-top: 8px;">Shops have stock, trust, and proximity but zero tech to take digital orders.</p>
+            </div>
+            <div style="background: rgba(0,184,148,0.08); border: 1px solid rgba(0,184,148,0.2); padding: 24px; border-radius: 16px;">
+              <h4 style="font-size: 18px; font-weight: 800; color: var(--green);">Riders Traveling 8-12km</h4>
+              <p style="font-size: 14px; color: var(--grey); margin-top: 8px;">Long trips to central warehouses. Low earnings per km. High accident risk.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 04",
+        title: "The ZONIN Solution",
+        sub: "Connecting Customers, Kiranas & Riders",
+        content: `
+          <div style="display: flex; justify-content: center; gap: 16px; max-width: 800px; margin: 0 auto;">
+            <div style="flex: 1; padding: 20px; background: rgba(233,69,96,0.1); border: 1px solid var(--red); border-radius: 16px;">
+              <div style="font-size: 32px;">🛒</div>
+              <div style="font-weight: 800; font-size: 16px; color: var(--white); margin-top: 8px;">Customer App</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Real Kirana Prices</div>
+            </div>
+            <div style="flex: 1; padding: 20px; background: rgba(0,184,148,0.1); border: 1px solid var(--green); border-radius: 16px;">
+              <div style="font-size: 32px;">🏪</div>
+              <div style="font-weight: 800; font-size: 16px; color: var(--white); margin-top: 8px;">Shopkeeper App</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">One-Tap Orders</div>
+            </div>
+            <div style="flex: 1; padding: 20px; background: rgba(253,203,110,0.1); border: 1px solid var(--amber); border-radius: 16px;">
+              <div style="font-size: 32px;">🛵</div>
+              <div style="font-weight: 800; font-size: 16px; color: var(--white); margin-top: 8px;">Delivery App</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">2km Closed Loop</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 05",
+        title: "The 30-Second Window ⚡",
+        sub: "Fair Auction & Instant Fulfillment",
+        content: `
+          <div style="max-width: 700px; margin: 0 auto; background: rgba(253,203,110,0.06); border: 1px solid var(--amber); padding: 28px; border-radius: 20px;">
+            <div style="font-size: 22px; font-weight: 900; color: var(--amber);">First 10s Read-Only ➔ Accept Button Unlocks</div>
+            <p style="font-size: 15px; color: var(--grey); margin-top: 12px; line-height: 1.6;">
+              Orders broadcast to all nearby shopkeepers. First prepared shop accepts order. Urgency drives 14s avg response!
+            </p>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 06",
+        title: "Market Opportunity",
+        sub: "TAM / SAM / SOM Breakdown",
+        content: `
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 800px; margin: 0 auto;">
+            <div style="padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;">
+              <div style="font-size: 12px; color: var(--muted); font-weight: 700;">TAM</div>
+              <div style="font-size: 26px; font-weight: 900; color: var(--white); margin-top: 6px;">₹45L Cr</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">India Grocery Market</div>
+            </div>
+            <div style="padding: 20px; background: rgba(233,69,96,0.1); border: 1px solid var(--red); border-radius: 16px;">
+              <div style="font-size: 12px; color: var(--red); font-weight: 700;">SAM</div>
+              <div style="font-size: 26px; font-weight: 900; color: var(--red); margin-top: 6px;">₹1.2L Cr</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Urban Quick Grocery</div>
+            </div>
+            <div style="padding: 20px; background: rgba(0,184,148,0.1); border: 1px solid var(--green); border-radius: 16px;">
+              <div style="font-size: 12px; color: var(--green); font-weight: 700;">SOM</div>
+              <div style="font-size: 26px; font-weight: 900; color: var(--green); margin-top: 6px;">₹240 Cr</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Pune + PCMC Target</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 07",
+        title: "27 Hyperlocal Zones 🗺️",
+        sub: "Operational Moat & Zero Dead Mileage",
+        content: `
+          <div style="max-width: 750px; margin: 0 auto; display: flex; gap: 20px; text-align: left;">
+            <div style="flex: 1; background: var(--surface); padding: 20px; border-radius: 16px; border: 1px solid var(--border);">
+              <div style="font-weight: 800; color: var(--red); font-size: 16px;">B1 — PCMC (10 Zones)</div>
+              <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Wakad, Nigadi, Bhosari, Kalewadi, Sangavi, Pimpri, Chinchwad...</div>
+            </div>
+            <div style="flex: 1; background: var(--surface); padding: 20px; border-radius: 16px; border: 1px solid var(--border);">
+              <div style="font-weight: 800; color: var(--green); font-size: 16px;">B2 — PMC (17 Zones)</div>
+              <div style="font-size: 13px; color: var(--grey); margin-top: 8px;">Aundh, Kothrud, Shivajinagar, Swargate, Hadapsar, Kharadi...</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 08",
+        title: "Unit Economics 📈",
+        sub: "Profitable on Every Single Delivery",
+        content: `
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 800px; margin: 0 auto;">
+            <div style="padding: 16px; background: var(--surface); border-radius: 14px;">
+              <div style="font-size: 24px; font-weight: 900; color: var(--white);">₹480</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Avg Order Value</div>
+            </div>
+            <div style="padding: 16px; background: rgba(233,69,96,0.1); border-radius: 14px;">
+              <div style="font-size: 24px; font-weight: 900; color: var(--red);">₹55</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Platform Fee</div>
+            </div>
+            <div style="padding: 16px; background: rgba(0,184,148,0.1); border-radius: 14px;">
+              <div style="font-size: 24px; font-weight: 900; color: var(--green);">₹35</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Rider Pay</div>
+            </div>
+            <div style="padding: 16px; background: rgba(253,203,110,0.1); border-radius: 14px;">
+              <div style="font-size: 24px; font-weight: 900; color: var(--amber);">₹20</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Net Profit</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 09",
+        title: "Execution Roadmap 🚀",
+        sub: "From Pune Pilot to Maharashtra Scaling",
+        content: `
+          <div style="display: flex; gap: 12px; max-width: 800px; margin: 0 auto; text-align: left;">
+            <div style="flex: 1; padding: 16px; background: var(--surface); border-top: 3px solid var(--red); border-radius: 12px;">
+              <div style="font-size: 12px; font-weight: 800; color: var(--red);">Q1 2025</div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--white); margin-top: 4px;">PCMC Pilot</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">10 Zones · 100 Kiranas</div>
+            </div>
+            <div style="flex: 1; padding: 16px; background: var(--surface); border-top: 3px solid var(--amber); border-radius: 12px;">
+              <div style="font-size: 12px; font-weight: 800; color: var(--amber);">Q2 2025</div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--white); margin-top: 4px;">PMC Expansion</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">27 Zones Total</div>
+            </div>
+            <div style="flex: 1; padding: 16px; background: var(--surface); border-top: 3px solid var(--green); border-radius: 12px;">
+              <div style="font-size: 12px; font-weight: 800; color: var(--green);">Q3 2025</div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--white); margin-top: 4px;">50k Orders/mo</div>
+              <div style="font-size: 12px; color: var(--grey); margin-top: 4px;">Unit Profitability</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        badge: "SLIDE 10",
+        title: "The Ask: ₹1 Crore Seed Round 🎯",
+        sub: "Building Pune's Kirana Engine",
+        content: `
+          <div style="max-width: 750px; margin: 0 auto;">
+            <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+              <div style="flex: 1; padding: 14px; background: rgba(233,69,96,0.1); border-radius: 12px; color: var(--red); font-weight: 800;">40% Tech</div>
+              <div style="flex: 1; padding: 14px; background: rgba(0,184,148,0.1); border-radius: 12px; color: var(--green); font-weight: 800;">30% Ops</div>
+              <div style="flex: 1; padding: 14px; background: rgba(253,203,110,0.1); border-radius: 12px; color: var(--amber); font-weight: 800;">20% Marketing</div>
+              <div style="flex: 1; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 12px; color: var(--grey); font-weight: 800;">10% Legal</div>
+            </div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--white);">
+              "We are building the acquisition target of 2028."
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide() {
+      const slide = slidesData[currentSlide];
+      const stage = document.getElementById('slide-stage');
+      const counter = document.getElementById('slide-counter');
+      const progress = document.getElementById('slide-progress');
+
+      counter.innerText = `Slide ${currentSlide + 1} of ${slidesData.length}`;
+      progress.style.width = `${((currentSlide + 1) / slidesData.length) * 100}%`;
+
+      stage.innerHTML = `
+        <div style="width: 100%; animation: fadeInUp 0.4s ease forwards;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--red); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;">
+            ${slide.badge}
+          </div>
+          <h3 style="font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: var(--white); margin-bottom: 8px;">
+            ${slide.title}
+          </h3>
+          <div style="font-size: 18px; font-weight: 600; color: var(--grey); margin-bottom: 32px;">
+            ${slide.sub}
+          </div>
+          ${slide.content}
+        </div>
+      `;
+    }
+
+    function changeSlide(direction) {
+      currentSlide = (currentSlide + direction + slidesData.length) % slidesData.length;
+      renderSlide();
+    }
+
+    function toggleFullscreen() {
+      const viewer = document.getElementById('slide-viewer');
+      if (!document.fullscreenElement) {
+        if (viewer.requestFullscreen) viewer.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // Keyboard Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSlide();
+
+      // 1. HERO ANIMATIONS
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      // Badge
+      heroTl.fromTo('#hero-badge', 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.6, delay: 0.2 }
+      );
+
+      // Logo Letter Stagger
+      heroTl.fromTo('#hero-logo span',
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out' },
+        '-=0.4'
+      );
+
+      // Tagline
+      heroTl.fromTo('#hero-tagline',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6 },
+        '-=0.4'
+      );
+
+      // Description
+      heroTl.fromTo('#hero-desc',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6 },
+        '-=0.4'
+      );
+
+      // Stat Items Stagger
+      heroTl.fromTo('.stat-item',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, stagger: 0.15 },
+        '-=0.2'
+      );
+
+      // 2. NAVBAR SCROLL BACKGROUND UPDATE
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 100) {
+          nav.style.background = 'rgba(8, 8, 16, 0.95)';
+        } else {
+          nav.style.background = 'rgba(8, 8, 16, 0.85)';
+        }
+      });
+
+      // 3. PITCH DECK SCROLLTRIGGER STAGGER
+      gsap.fromTo('#ppt-iframe-wrap',
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#pitch-deck',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      gsap.fromTo('#ppt-controls',
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#pitch-deck',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 4. PROBLEM CARDS SCROLLTRIGGER STAGGER
+      gsap.fromTo('.problem-card', 
+        { opacity: 0, y: 60 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#problem',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 5. SOLUTION APP CARDS STAGGER
+      gsap.fromTo('.app-card', 
+        { opacity: 0, y: 80 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#solution',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 6. TIMELINE PROGRESS LINE SCROLLTRIGGER
+      gsap.fromTo('#timeline-progress',
+        { width: '0%' },
+        {
+          width: '90%',
+          duration: 2,
+          ease: 'power2.inOut',
+          scrollTrigger: {
+            trigger: '#timeline-wrap',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 7. ZONE PILLS ANIMATION STAGGER
+      gsap.fromTo('.zone-pill',
+        { opacity: 0, scale: 0.8 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.4,
+          stagger: 0.03,
+          ease: 'back.out(1.7)',
+          scrollTrigger: {
+            trigger: '#phase-system',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 8. TAM CARDS ANIMATION STAGGER
+      gsap.fromTo('.tam-card',
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#numbers',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // 9. ASK NUMBER COUNT-UP & REVEAL
+      gsap.fromTo('#the-ask',
+        { opacity: 0, y: 60 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#the-ask-wrap',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+    });
+  </script>
+</body>
+</html>
